@@ -1,0 +1,104 @@
+# Panou solar pentru Google Nest Hub: un singur card picture-elements
+# Se pune într-un view de tip Panel: Edit dashboard > Add card > Manual.
+# Înlocuiește entitățile sensor.invertor_* cu ale tale (vezi README).
+type: picture-elements
+image: /local/casa-noapte.jpg
+entity: sun.sun
+state_image:
+  above_horizon: /local/casa-zi.jpg
+  below_horizon: /local/casa-noapte.jpg
+elements:
+  # ---------- Linii animate: apar doar peste 10 W ----------
+  # În SVG, # se scrie %23. Ordinea punctelor din points dă sensul mișcării.
+  - type: conditional   # panouri -> invertor
+    conditions:
+      - condition: numeric_state
+        entity: sensor.invertor_productie
+        above: 10
+    elements:
+      - type: image
+        image: "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='752' viewBox='0 0 1280 752' preserveAspectRatio='none'><polyline points='982,295 1071,365 1055,377 1059,413' fill='none' stroke='%23ffd54a' stroke-opacity='0.25' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/><polyline points='982,295 1071,365 1055,377 1059,413' fill='none' stroke='%23ffd54a' stroke-opacity='0.6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><polyline points='982,295 1071,365 1055,377 1059,413' fill='none' stroke='%23ffffff' stroke-opacity='1' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='1 23'><animate attributeName='stroke-dashoffset' from='24' to='0' dur='0.9s' repeatCount='indefinite'/></polyline></svg>"
+        tap_action: {action: none}
+        style: {left: 50%, top: 50%, width: 100%, height: 100%, pointer-events: none}
+  - type: conditional   # invertor -> baterie (încărcare)
+    conditions:
+      - condition: numeric_state
+        entity: sensor.invertor_baterie_putere
+        above: 10
+    elements:
+      - type: image
+        image: "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='752' viewBox='0 0 1280 752' preserveAspectRatio='none'><polyline points='1056,499 1064,525' fill='none' stroke='%234fc3ff' stroke-opacity='0.25' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1056,499 1064,525' fill='none' stroke='%234fc3ff' stroke-opacity='0.6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1056,499 1064,525' fill='none' stroke='%23ffffff' stroke-opacity='1' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='1 23'><animate attributeName='stroke-dashoffset' from='24' to='0' dur='0.9s' repeatCount='indefinite'/></polyline></svg>"
+        tap_action: {action: none}
+        style: {left: 50%, top: 50%, width: 100%, height: 100%, pointer-events: none}
+  - type: conditional   # baterie -> invertor (descărcare)
+    conditions:
+      - condition: numeric_state
+        entity: sensor.invertor_baterie_putere
+        below: -10
+    elements:
+      - type: image
+        image: "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='752' viewBox='0 0 1280 752' preserveAspectRatio='none'><polyline points='1064,525 1056,499' fill='none' stroke='%234fc3ff' stroke-opacity='0.25' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1064,525 1056,499' fill='none' stroke='%234fc3ff' stroke-opacity='0.6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1064,525 1056,499' fill='none' stroke='%23ffffff' stroke-opacity='1' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='1 23'><animate attributeName='stroke-dashoffset' from='24' to='0' dur='0.9s' repeatCount='indefinite'/></polyline></svg>"
+        tap_action: {action: none}
+        style: {left: 50%, top: 50%, width: 100%, height: 100%, pointer-events: none}
+  - type: conditional   # invertor -> casă
+    conditions:
+      - condition: numeric_state
+        entity: sensor.invertor_consum
+        above: 10
+    elements:
+      - type: image
+        image: "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='752' viewBox='0 0 1280 752' preserveAspectRatio='none'><polyline points='1027,459 995,459' fill='none' stroke='%23dff4ff' stroke-opacity='0.25' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1027,459 995,459' fill='none' stroke='%23dff4ff' stroke-opacity='0.6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1027,459 995,459' fill='none' stroke='%23ffffff' stroke-opacity='1' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='1 23'><animate attributeName='stroke-dashoffset' from='24' to='0' dur='0.9s' repeatCount='indefinite'/></polyline></svg>"
+        tap_action: {action: none}
+        style: {left: 50%, top: 50%, width: 100%, height: 100%, pointer-events: none}
+  - type: conditional   # rețea -> invertor (import)
+    conditions:
+      - condition: numeric_state
+        entity: sensor.invertor_retea_putere
+        above: 10
+    elements:
+      - type: image
+        image: "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='752' viewBox='0 0 1280 752' preserveAspectRatio='none'><polyline points='1136,172 1127,269 1081,347 1078,426' fill='none' stroke='%23b388ff' stroke-opacity='0.25' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1136,172 1127,269 1081,347 1078,426' fill='none' stroke='%23b388ff' stroke-opacity='0.6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1136,172 1127,269 1081,347 1078,426' fill='none' stroke='%23ffffff' stroke-opacity='1' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='1 23'><animate attributeName='stroke-dashoffset' from='24' to='0' dur='0.9s' repeatCount='indefinite'/></polyline></svg>"
+        tap_action: {action: none}
+        style: {left: 50%, top: 50%, width: 100%, height: 100%, pointer-events: none}
+  - type: conditional   # invertor -> rețea (export)
+    conditions:
+      - condition: numeric_state
+        entity: sensor.invertor_retea_putere
+        below: -10
+    elements:
+      - type: image
+        image: "data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='752' viewBox='0 0 1280 752' preserveAspectRatio='none'><polyline points='1078,426 1081,347 1127,269 1136,172' fill='none' stroke='%23b388ff' stroke-opacity='0.25' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1078,426 1081,347 1127,269 1136,172' fill='none' stroke='%23b388ff' stroke-opacity='0.6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><polyline points='1078,426 1081,347 1127,269 1136,172' fill='none' stroke='%23ffffff' stroke-opacity='1' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='1 23'><animate attributeName='stroke-dashoffset' from='24' to='0' dur='0.9s' repeatCount='indefinite'/></polyline></svg>"
+        tap_action: {action: none}
+        style: {left: 50%, top: 50%, width: 100%, height: 100%, pointer-events: none}
+
+  # ---------- Valori: atinge una ca să vezi istoricul ----------
+  - type: state-label
+    entity: sensor.invertor_productie
+    prefix: "Producție  "
+    tap_action: {action: more-info}
+    style: {top: 12%, left: 3%, transform: "translate(0,-50%)", color: white, font-size: 36px, font-weight: 500, white-space: nowrap, text-shadow: "0 2px 8px rgba(0,0,0,0.9)"}
+  - type: state-label
+    entity: sensor.invertor_consum
+    prefix: "Consum  "
+    tap_action: {action: more-info}
+    style: {top: 25%, left: 3%, transform: "translate(0,-50%)", color: white, font-size: 36px, font-weight: 500, white-space: nowrap, text-shadow: "0 2px 8px rgba(0,0,0,0.9)"}
+  - type: state-label
+    entity: sensor.invertor_baterie_soc
+    prefix: "Baterie  "
+    tap_action: {action: more-info}
+    style: {top: 38%, left: 3%, transform: "translate(0,-50%)", color: white, font-size: 36px, font-weight: 500, white-space: nowrap, text-shadow: "0 2px 8px rgba(0,0,0,0.9)"}
+  - type: state-label
+    entity: sensor.invertor_retea_putere
+    prefix: "Rețea  "
+    tap_action: {action: more-info}
+    style: {top: 51%, left: 3%, transform: "translate(0,-50%)", color: white, font-size: 36px, font-weight: 500, white-space: nowrap, text-shadow: "0 2px 8px rgba(0,0,0,0.9)"}
+
+  # ---------- Ceas și vreme ----------
+  - type: state-label
+    entity: sensor.ora
+    tap_action: {action: none}
+    style: {top: 86%, left: 3%, transform: "translate(0,-50%)", color: white, font-size: 100px, font-weight: 300, white-space: nowrap, text-shadow: "0 2px 8px rgba(0,0,0,0.9)"}
+  - type: state-label
+    entity: sensor.vremea
+    tap_action: {action: more-info}
+    style: {top: 93%, left: auto, right: 3%, transform: "translate(0,-50%)", color: white, font-size: 26px, font-weight: 500, white-space: nowrap, text-shadow: "0 2px 8px rgba(0,0,0,0.9)"}

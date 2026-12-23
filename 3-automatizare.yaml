@@ -1,0 +1,47 @@
+# Trimite panoul pe Nest Hub ziua, fără să întrerupă muzica.
+# Settings > Automations > Create automation > Edit in YAML.
+# Înlocuiește media_player.nest_hub, dashboard_path și view_path cu ale tale.
+alias: Panou solar pe Nest Hub
+mode: single
+triggers:
+  - trigger: state
+    entity_id: media_player.nest_hub
+    to: ["off", "idle"]
+    for: "00:01:00"
+    id: refresh
+  - trigger: time_pattern
+    minutes: /10
+    id: refresh
+  - trigger: time
+    at: "07:30:00"
+    id: refresh
+  - trigger: time
+    at: "22:30:00"
+    id: noapte
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: refresh
+          - condition: state
+            entity_id: media_player.nest_hub
+            state: ["off", "idle"]
+          - condition: time
+            after: "07:30:00"
+            before: "22:30:00"
+        sequence:
+          - action: cast.show_lovelace_view
+            data:
+              entity_id: media_player.nest_hub
+              dashboard_path: panou-solar
+              view_path: nest
+      - conditions:
+          - condition: trigger
+            id: noapte
+          - condition: template
+            value_template: "{{ 'Home Assistant' in (state_attr('media_player.nest_hub', 'app_name') or '') }}"
+        sequence:
+          - action: media_player.turn_off
+            target:
+              entity_id: media_player.nest_hub

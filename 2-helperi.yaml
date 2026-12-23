@@ -1,0 +1,18 @@
+# Doi senzori template. Se adaugă în configuration.yaml, apoi repornești Home Assistant.
+# Dacă ai deja o secțiune "template:", adaugă doar elementul "- sensor:" sub ea.
+template:
+  - sensor:
+      - name: Ora
+        unique_id: panou_solar_ora
+        state: "{{ now().strftime('%H:%M') }}"
+      - name: Vremea
+        unique_id: panou_solar_vremea
+        # Înlocuiește weather.forecast_home cu entitatea ta de vreme.
+        state: >-
+          {% set m = {'clear-night': 'Senin', 'cloudy': 'Înnorat', 'exceptional': 'Vreme extremă',
+          'fog': 'Ceață', 'hail': 'Grindină', 'lightning': 'Furtună', 'lightning-rainy': 'Furtună cu ploaie',
+          'partlycloudy': 'Parțial noros', 'pouring': 'Ploaie torențială', 'rainy': 'Ploaie',
+          'snowy': 'Ninsoare', 'snowy-rainy': 'Lapoviță', 'sunny': 'Însorit', 'windy': 'Vânt',
+          'windy-variant': 'Vânt și nori'} %}
+          {% set s = states('weather.forecast_home') %}
+          {{ state_attr('weather.forecast_home', 'temperature') }} °C  {{ m.get(s, s) }}
