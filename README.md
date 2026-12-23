@@ -10,7 +10,7 @@ Un singur card arată producția, consumul, bateria și rețeaua unui invertor, 
 
 ## Instalare
 
-1. Copiază `www/casa-zi.jpg` și `www/casa-noapte.jpg` în `/config/www/`. Dacă folderul `www` nu exista, repornește Home Assistant.
+1. Copiază `casa-zi.jpg` și `casa-noapte.jpg` în `/config/www/`. Dacă folderul `www` nu exista, repornește Home Assistant.
 2. Adaugă senzorii din `2-helperi.yaml` în `configuration.yaml` și repornește Home Assistant.
 3. Creează un dashboard cu adresa `panou-solar`. Adaugă un view de tip **Panel** cu adresa `nest`.
 4. În view, alege **Add card > Manual** și lipește `1-card.yaml`.
